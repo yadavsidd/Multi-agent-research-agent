@@ -1,0 +1,17 @@
+nosana:
+  description: Orion Intelligence Hub
+  version: 0.1.0
+
+jobs:
+  - name: orion-hub
+    image: <your-registry>/orion-hub:latest
+    resources:
+      cpu: 4
+      memory: 8Gi
+      disk: 10Gi
+    cmd: ["concurrently", "\"mastra dev\"", "\"cd ui && bun start\""]
+    env:
+      - name: NEXT_PUBLIC_EVM_RPC
+        value: "https://rpc.ankr.com/eth"
+    expose:
+      - port: 3000
